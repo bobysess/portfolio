@@ -1,0 +1,106 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+	const projects = await getCollection('projects');
+	return projects.map((project) => ({
+		params: { slug: project.id },
+		props: { project },
+	}));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { role, technologies, tags, date, repositoryUrl, demoUrl } = project.data;
+---
+
+<Layout title={`${project.data.title} | Projects`} description={project.data.description}>
+	<main>
+		<a href={`${import.meta.env.BASE_URL}#projects-heading`}>← All projects</a>
+		<article>
+			<header>
+				<p class="eyebrow">Project</p>
+				<h1>{project.data.title}</h1>
+				<p class="description">{project.data.description}</p>
+				{role && <p><strong>Role:</strong> {role}</p>}
+				{date && (
+					<p><strong>Date:</strong> <time datetime={date.toISOString().slice(0, 10)}>{date.toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time></p>
+				)}
+				{technologies && technologies.length > 0 && (
+					<div class="stack">
+						<h2>Technology stack</h2>
+						<p>{technologies.join(' · ')}</p>
+					</div>
+				)}
+				{tags && tags.length > 0 && <p><strong>Tags:</strong> {tags.join(' · ')}</p>}
+				{(repositoryUrl || demoUrl) && (
+					<p class="project-links">
+						{repositoryUrl && <a href={repositoryUrl}>Source code</a>}
+						{demoUrl && <a href={demoUrl}>Live demo</a>}
+					</p>
+				)}
+			</header>
+			<div class="content">
+				<Content />
+			</div>
+		</article>
+	</main>
+</Layout>
+
+<style>
+	main {
+		max-width: 48rem;
+		margin: 0 auto;
+		padding: 3rem 1.5rem 5rem;
+		font-family: Inter, Roboto, 'Helvetica Neue', Arial, sans-serif;
+		color: #111827;
+		line-height: 1.65;
+	}
+
+	a, .content :global(a) {
+		color: #3245c7;
+	}
+
+	header {
+		margin: 3rem 0;
+	}
+
+	h1 {
+		margin: 0;
+		font-size: clamp(2.5rem, 7vw, 4rem);
+		line-height: 1.1;
+	}
+
+	.eyebrow {
+		color: #4b5563;
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.description {
+		font-size: 1.2rem;
+		color: #4b5563;
+	}
+
+	.stack p {
+		color: #4b5563;
+	}
+
+	.project-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
+
+	.content :global(h2) {
+		margin-top: 2.5rem;
+		scroll-margin-top: 1rem;
+	}
+
+	.content :global(h3) {
+		scroll-margin-top: 1rem;
+	}
+</style>
