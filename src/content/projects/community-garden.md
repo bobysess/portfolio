@@ -5,6 +5,8 @@ role: Full-stack developer
 technologies: [React, TypeScript, Node.js, Express, PostgreSQL, Docker]
 tags: [Community, Web app]
 date: 2024-03-15
+repositoryUrl: https://example.com/code/community-garden
+demoUrl: https://example.com/demo/community-garden
 ---
 
 ## Contents

@@ -5,6 +5,8 @@ role: Full-stack developer
 technologies: [Vue, TypeScript, Node.js, Fastify, PostgreSQL, Docker]
 tags: [Productivity, Web app]
 date: 2024-06-10
+repositoryUrl: https://example.com/code/reading-tracker
+demoUrl: https://example.com/demo/reading-tracker
 ---
 
 ## Contents

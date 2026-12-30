@@ -5,6 +5,8 @@ role: Full-stack developer
 technologies: [React, TypeScript, Python, FastAPI, PostgreSQL, Docker]
 tags: [Outdoors, Web app]
 date: 2024-09-20
+repositoryUrl: https://example.com/code/trail-guide
+demoUrl: https://example.com/demo/trail-guide
 ---
 
 ## Contents
