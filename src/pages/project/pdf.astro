@@ -1,0 +1,171 @@
+---
+import "@fontsource-variable/inter";
+import "../../styles/global.css";
+import { getSortedProjects } from "../../lib/projects";
+
+const projects = await getSortedProjects();
+const projectsUrl = `${import.meta.env.BASE_URL}project/`;
+const projectDate = new Intl.DateTimeFormat("en", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Project portfolio | Arsel Kevin Tseumeugne Feutse</title>
+  </head>
+  <body>
+    <main>
+      <h1>Project portfolio</h1>
+      <p>
+        Arsel Kevin Tseumeugne Feutse
+        <br />
+        <a id="portfolio-url" href={import.meta.env.BASE_URL}>
+          Portfolio website
+        </a>
+      </p>
+      <button type="button" id="print-projects" hidden>
+        Print / Save as PDF
+      </button>
+
+      {projects.length === 0 ? (
+        <p>No projects yet.</p>
+      ) : (
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Project</th>
+              <th scope="col">Description</th>
+              <th scope="col">Technologies</th>
+            </tr>
+          </thead>
+          <tbody>
+            {projects.map(({ id, data }) => (
+              <tr>
+                <th scope="row">
+                  <a href={`${projectsUrl}${id}/`}>{data.title}</a>
+                  {data.date && (
+                    <time datetime={data.date.toISOString().slice(0, 10)}>
+                      {projectDate.format(data.date)}
+                    </time>
+                  )}
+                  {(data.repositoryUrl || data.demoUrl) && (
+                    <span class="project-links">
+                      {data.repositoryUrl && (
+                        <a href={data.repositoryUrl}>Code</a>
+                      )}
+                      {data.demoUrl && <a href={data.demoUrl}>Demo</a>}
+                    </span>
+                  )}
+                </th>
+                <td>{data.description}</td>
+                <td>{data.technologies?.join(", ")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </main>
+  </body>
+</html>
+
+<script>
+  const portfolioLink =
+    document.querySelector<HTMLAnchorElement>("#portfolio-url");
+
+  if (portfolioLink) {
+    portfolioLink.textContent = portfolioLink.href;
+  }
+
+  const button = document.querySelector<HTMLButtonElement>("#print-projects");
+
+  if (button) {
+    button.hidden = false;
+    button.addEventListener("click", () => window.print());
+  }
+</script>
+
+<style>
+  body {
+    background: white;
+  }
+
+  main {
+    max-width: 52rem;
+    margin: 2rem auto;
+    padding-inline: 1rem;
+  }
+
+  h1 {
+    margin-bottom: 0;
+  }
+
+  #portfolio-url {
+    overflow-wrap: anywhere;
+  }
+
+  table {
+    width: 100%;
+    margin-top: 1.5rem;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 0.6rem 0.4rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+
+  thead th {
+    border-color: var(--muted);
+  }
+
+  thead th:first-child {
+    width: 26%;
+  }
+
+  time,
+  .project-links {
+    font-size: 0.875em;
+    font-weight: normal;
+  }
+
+  time {
+    display: block;
+    color: var(--muted);
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  @media print {
+    @page {
+      margin: 14mm;
+    }
+
+    main {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    button {
+      display: none;
+    }
+
+    tr {
+      break-inside: avoid;
+    }
+  }
+</style>
