@@ -34,18 +34,22 @@ const { title = "Astro Basics", description } = Astro.props;
 <style>
   html,
   body {
-    background-color: #e8e8e8;
+    background-color: var(--page-background);
     margin: 0;
   }
 
   :root {
-    --blue: blue;
-    --green-light: #00ffbb;
+    --page-background: #f8fafc;
+    --accent: #0f766e;
     --black-light: #111827;
     --white: #ffffff;
 
     color: var(--black-light);
     font-family: Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  :global(:where(a)) {
+    color: var(--accent);
   }
 
   main {
