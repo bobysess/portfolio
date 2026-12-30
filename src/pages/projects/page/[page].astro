@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import ProjectList from "../../../components/ProjectList.astro";
+import { getSortedProjects, PROJECTS_PER_PAGE } from "../../../lib/projects";
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const projects = await getSortedProjects();
+  return paginate(projects, { pageSize: PROJECTS_PER_PAGE }).slice(1);
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { page } = Astro.props;
+---
+
+<ProjectList projects={page.data} currentPage={page.currentPage} lastPage={page.lastPage} />

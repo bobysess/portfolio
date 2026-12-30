@@ -1,0 +1,13 @@
+---
+import ProjectList from "../../components/ProjectList.astro";
+import { getSortedProjects, PROJECTS_PER_PAGE } from "../../lib/projects";
+
+const projects = await getSortedProjects();
+const lastPage = Math.ceil(projects.length / PROJECTS_PER_PAGE);
+---
+
+<ProjectList
+  projects={projects.slice(0, PROJECTS_PER_PAGE)}
+  currentPage={1}
+  lastPage={lastPage}
+/>

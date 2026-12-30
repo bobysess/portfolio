@@ -1,0 +1,92 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ProjectCart from "./ProjectCart.astro";
+import Layout from "../layouts/Layout.astro";
+
+interface Props {
+  projects: CollectionEntry<"projects">[];
+  currentPage: number;
+  lastPage: number;
+}
+
+const { projects, currentPage, lastPage } = Astro.props;
+const projectsUrl = `${import.meta.env.BASE_URL}projects/`;
+const previousUrl =
+  currentPage === 2 ? projectsUrl : `${projectsUrl}page/${currentPage - 1}/`;
+const nextUrl = `${projectsUrl}page/${currentPage + 1}/`;
+const title = currentPage === 1 ? "Projects" : `Projects | Page ${currentPage}`;
+---
+
+<Layout title={title} description="Explore the project showcase.">
+  <section aria-labelledby="projects-heading">
+    <a href={import.meta.env.BASE_URL}>← Home</a>
+    <h1 id="projects-heading">Projects</h1>
+    <p>Explore the project showcase.</p>
+    {projects.length === 0 ? (
+      <p>No projects yet.</p>
+    ) : (
+      <ul>
+        {projects.map((project) => (
+          <li>
+            <ProjectCart project={project} />
+          </li>
+        ))}
+      </ul>
+    )}
+    {lastPage > 1 && (
+      <nav aria-label="Project pages">
+        {currentPage > 1 && (
+          <a href={previousUrl} rel="prev">
+            Previous
+          </a>
+        )}
+        <span>
+          Page {currentPage} of {lastPage}
+        </span>
+        {currentPage < lastPage && (
+          <a href={nextUrl} rel="next">
+            Next
+          </a>
+        )}
+      </nav>
+    )}
+  </section>
+</Layout>
+
+<style>
+  section {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+    font-family: Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #111827;
+  }
+
+  a {
+    color: #3245c7;
+  }
+
+  p {
+    line-height: 1.5;
+    color: #4b5563;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+  }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+</style>
