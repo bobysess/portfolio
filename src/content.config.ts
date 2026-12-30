@@ -6,7 +6,7 @@ const webUrl = z.string().url().refine((value) => /^https?:\/\//i.test(value), {
 });
 
 const projects = defineCollection({
-	loader: glob({ base: './src/content/projects', pattern: '*.md' }),
+	loader: glob({ base: './src/content/projects', pattern: '**/*.md' }),
 	schema: z.object({
 		title: z.string(),
 		description: z.string(),
