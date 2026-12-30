@@ -1,5 +1,6 @@
 ---
 import NavLink from "./NavLink.astro";
+import Search from "./Search.astro";
 ---
 
 <nav>
@@ -18,16 +19,16 @@ import NavLink from "./NavLink.astro";
       <NavLink href="/">Home</NavLink>
     </li>
     <li>
-      <NavLink href="/projects">Projects</NavLink>
+      <NavLink href="/project">Projekten</NavLink>
     </li>
     <li>
-      <NavLink href="/blogs">Blogs</NavLink>
+      <NavLink href="/blog">Blogs</NavLink>
     </li>
     <li>
-      <NavLink href="/contact">Contact</NavLink>
+      <NavLink href="/contact">Kontakt</NavLink>
     </li>
     <li>
-      <NavLink href="/about">About</NavLink>
+      <Search />
     </li>
   </ul>
 </nav>
@@ -65,6 +66,7 @@ import NavLink from "./NavLink.astro";
     padding: 0;
     margin: 0;
     display: flex;
+    align-items: center;
     gap: 1rem;
   }
 
@@ -102,8 +104,10 @@ import NavLink from "./NavLink.astro";
     }
 
     nav ul {
+      order: 1;
       width: 100%;
       flex-direction: column;
+      align-items: normal;
       gap: 0rem;
       padding: 0;
       margin: 0;

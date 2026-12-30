@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -15,5 +15,8 @@
     "@astrojs/markdown-remark": "^7.4.0",
     "astro": "^7.5.2",
     "remark-toc": "^9.0.0"
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0"
   }
 }
