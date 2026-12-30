@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+
+export async function getStaticPaths() {
+  const blogs = await getCollection("blogs");
+  return blogs.map((blog) => ({
+    params: { slug: blog.id },
+    props: { blog },
+  }));
+}
+
+const { blog } = Astro.props;
+const { Content } = await render(blog);
+---
+
+<Layout title={blog.data.title} description={blog.data.description}>
+  <a href={`${import.meta.env.BASE_URL}blog`}>← All posts</a>
+  <article>
+    <h1>{blog.data.title}</h1>
+    <Content />
+  </article>
+</Layout>
+<style></style>
