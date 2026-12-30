@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import ProjectCart from "./ProjectCart.astro";
+import ProjectCard from "./ProjectCard.astro";
 import Layout from "../layouts/Layout.astro";
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { projects, currentPage, lastPage } = Astro.props;
-const projectsUrl = `${import.meta.env.BASE_URL}projects/`;
+const projectsUrl = `${import.meta.env.BASE_URL}project/`;
 const previousUrl =
   currentPage === 2 ? projectsUrl : `${projectsUrl}page/${currentPage - 1}/`;
 const nextUrl = `${projectsUrl}page/${currentPage + 1}/`;
@@ -28,7 +28,7 @@ const title = currentPage === 1 ? "Projects" : `Projects | Page ${currentPage}`;
       <ul>
         {projects.map((project) => (
           <li>
-            <ProjectCart project={project} />
+            <ProjectCard project={project} />
           </li>
         ))}
       </ul>
@@ -56,7 +56,7 @@ const title = currentPage === 1 ? "Projects" : `Projects | Page ${currentPage}`;
 <style>
   p {
     line-height: 1.5;
-    color: #4b5563;
+    color: var(--muted);
   }
 
   ul {

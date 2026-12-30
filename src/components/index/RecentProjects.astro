@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ProjectCard from "../ProjectCard.astro";
+
+interface Props {
+  projects: CollectionEntry<"projects">[];
+}
+
+const { projects } = Astro.props;
+---
+
+{projects.length > 0 && (
+  <section class="recent-projects" aria-labelledby="recent-projects-heading">
+    <h2 id="recent-projects-heading">Recent projects</h2>
+    <ul>
+      {projects.map((project) => (
+        <li>
+          <ProjectCard project={project} headingLevel="h3" />
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .recent-projects {
+    margin-top: var(--space-4);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+  }
+
+  @media (max-width: 768px) {
+    ul {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

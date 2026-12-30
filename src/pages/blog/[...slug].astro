@@ -15,10 +15,15 @@ const { Content } = await render(blog);
 ---
 
 <Layout title={blog.data.title} description={blog.data.description}>
-  <a href={`${import.meta.env.BASE_URL}blog`}>← All posts</a>
-  <article>
-    <h1>{blog.data.title}</h1>
-    <Content />
-  </article>
+  <div class="prose">
+    <a href={`${import.meta.env.BASE_URL}blog`}>← All posts</a>
+    <article>
+      <header>
+        <h1>{blog.data.title}</h1>
+      </header>
+      <div class="prose-body">
+        <Content />
+      </div>
+    </article>
+  </div>
 </Layout>
-<style></style>

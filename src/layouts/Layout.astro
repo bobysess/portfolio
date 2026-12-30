@@ -1,4 +1,6 @@
 ---
+import "@fontsource-variable/inter";
+import "../styles/global.css";
 import Navigation from "../components/layout/Navigation.astro";
 
 interface Props {
@@ -6,7 +8,7 @@ interface Props {
   description?: string;
 }
 
-const { title = "Astro Basics", description } = Astro.props;
+const { title = "Bobysess | Full-stack software engineer", description } = Astro.props;
 ---
 
 <!doctype html>
@@ -22,46 +24,30 @@ const { title = "Astro Basics", description } = Astro.props;
   </head>
   <body>
     <Navigation />
-    <main>
+    <main class="container">
       <slot />
     </main>
-    <footer>
+    <footer class="container">
       <p>&copy; {new Date().getFullYear()} Bobysess. All rights reserved.</p>
     </footer>
   </body>
 </html>
 
 <style>
-  html,
-  body {
-    background-color: var(--page-background);
-    margin: 0;
-  }
-
-  :root {
-    --page-background: #f8fafc;
-    --accent: #0f766e;
-    --black-light: #111827;
-    --white: #ffffff;
-
-    color: var(--black-light);
-    font-family: Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
-
-  :global(:where(a)) {
-    color: var(--accent);
-  }
-
   main {
-    max-width: 80%;
-    margin: 0 auto;
-    padding: 3rem 1.5rem 5rem;
+    padding-block: var(--space-5) 5rem;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.875rem;
+    padding-block: var(--space-2);
   }
 
   @media (max-width: 768px) {
     main {
-      max-width: 100%;
-      padding: 2rem 1rem 4rem;
+      padding-block: var(--space-4) 4rem;
     }
   }
 </style>

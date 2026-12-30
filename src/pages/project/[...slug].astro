@@ -19,7 +19,7 @@ const { role, technologies, tags, date, repositoryUrl, demoUrl } = project.data;
   title={`${project.data.title} | Projects`}
   description={project.data.description}
 >
-  <section>
+  <section class="prose">
     <a href={`${import.meta.env.BASE_URL}project`}>← All projects</a>
     <article>
       <header>
@@ -62,7 +62,7 @@ const { role, technologies, tags, date, repositoryUrl, demoUrl } = project.data;
           </p>
         )}
       </header>
-      <div class="content">
+      <div class="prose-body">
         <Content />
       </div>
     </article>
@@ -70,22 +70,8 @@ const { role, technologies, tags, date, repositoryUrl, demoUrl } = project.data;
 </Layout>
 
 <style>
-  section {
-    /* line-height: 1.65; */
-  }
-
-  header {
-    margin: 3rem 0;
-  }
-
-  h1 {
-    margin: 0;
-    font-size: clamp(2.5rem, 7vw, 4rem);
-    line-height: 1.1;
-  }
-
   .eyebrow {
-    color: #4b5563;
+    color: var(--muted);
     font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -94,25 +80,16 @@ const { role, technologies, tags, date, repositoryUrl, demoUrl } = project.data;
 
   .description {
     font-size: 1.2rem;
-    color: #4b5563;
+    color: var(--muted);
   }
 
   .stack p {
-    color: #4b5563;
+    color: var(--muted);
   }
 
   .project-links {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
-  }
-
-  .content :global(h2) {
-    margin-top: 2.5rem;
-    scroll-margin-top: 1rem;
-  }
-
-  .content :global(h3) {
-    scroll-margin-top: 1rem;
   }
 </style>

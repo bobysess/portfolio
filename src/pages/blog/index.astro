@@ -5,15 +5,41 @@ import Layout from "../../layouts/Layout.astro";
 const blogs = await getCollection("blogs");
 ---
 
-<Layout>
-  <h1>Blogs</h1>
+<Layout title="Blog | Bobysess">
+  <h1>Blog</h1>
   <ul>
     {blogs.map((blog) => (
       <li>
-        <a href={`${import.meta.env.BASE_URL}blog/${blog.id}`}>
-          {blog.data.title}
-        </a>
+        <h2>
+          <a href={`${import.meta.env.BASE_URL}blog/${blog.id}`}>
+            {blog.data.title}
+          </a>
+        </h2>
+        <p>{blog.data.description}</p>
       </li>
     ))}
   </ul>
 </Layout>
+
+<style>
+  ul {
+    max-width: var(--prose-width);
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding-block: var(--space-2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  p {
+    margin: var(--space-1) 0 0;
+    color: var(--muted);
+  }
+</style>

@@ -1,17 +1,19 @@
 ---
-import Intro from "../components/index/Intro.astro";
-import Layout from "../layouts/Layout.astro";
 import { getCollection } from "astro:content";
+import Intro from "../components/index/Intro.astro";
+import RecentProjects from "../components/index/RecentProjects.astro";
+import Layout from "../layouts/Layout.astro";
 
-const projects = (await getCollection("projects")).sort((a, b) =>
-  a.data.title.localeCompare(b.data.title),
-);
+const recentProjects = (await getCollection("projects"))
+  .sort((a, b) => {
+    const firstDate = a.data.date?.getTime() ?? Number.MIN_SAFE_INTEGER;
+    const secondDate = b.data.date?.getTime() ?? Number.MIN_SAFE_INTEGER;
+    return secondDate - firstDate || a.data.title.localeCompare(b.data.title);
+  })
+  .slice(0, 4);
 ---
 
 <Layout>
-  <div>
-    <Intro />
-  </div>
+  <Intro />
+  <RecentProjects projects={recentProjects} />
 </Layout>
-
-<style></style>

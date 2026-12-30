@@ -7,7 +7,7 @@ import background from "../../assets/background.webp";
   <div>
     <h1>Arsel Kevin Tseumeugne Feutse</h1>
     <p class="role">Full-stack software engineer</p>
-    <p>I build web applications, from the interface to the APIs behind it.</p>
+    <p>I build web applications, from the interface to the APIs behind it, and handle the DevOps work to ship and run them.</p>
     <a href={`${import.meta.env.BASE_URL}project/`}>View projects</a>
   </div>
   <Image src={background} format="webp" alt="" />
@@ -35,8 +35,8 @@ import background from "../../assets/background.webp";
     text-decoration: none;
     background-color: var(--accent);
     padding: 0.75rem 1.25rem;
-    border-radius: 0.5rem;
-    color: var(--white);
+    border-radius: var(--radius);
+    color: var(--on-accent);
     font-weight: 600;
   }
 
