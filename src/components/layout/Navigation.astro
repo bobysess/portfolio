@@ -4,7 +4,9 @@ import Search from "./Search.astro";
 ---
 
 <nav>
-  <h4>Bobysess</h4>
+  <h4>
+    <a href="/">Bobysess</a>
+  </h4>
   <button
     type="button"
     id="menu-toggle"
@@ -75,7 +77,7 @@ import Search from "./Search.astro";
     color: inherit;
   }
 
-  nav :global(a:hover) {
+  nav :global(li a:hover) {
     /* text-decoration: underline; */
     color: var(--blue);
     font-weight: bold;
