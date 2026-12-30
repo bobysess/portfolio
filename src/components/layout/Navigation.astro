@@ -1,12 +1,14 @@
 ---
 import NavLink from "./NavLink.astro";
 import Search from "./Search.astro";
+
+const baseUrl = import.meta.env.BASE_URL;
 ---
 
 <header>
 <nav class="container" aria-label="Main">
   <h4>
-    <a href="/">Bobysess</a>
+    <a href={baseUrl}>Bobysess</a>
   </h4>
   <button
     type="button"
@@ -19,13 +21,13 @@ import Search from "./Search.astro";
   </button>
   <ul id="navigation-links">
     <li>
-      <NavLink href="/">Home</NavLink>
+      <NavLink href={baseUrl}>Home</NavLink>
     </li>
     <li>
-      <NavLink href="/project">Projects</NavLink>
+      <NavLink href={`${baseUrl}project`}>Projects</NavLink>
     </li>
     <li>
-      <NavLink href="/blog">Blog</NavLink>
+      <NavLink href={`${baseUrl}blog`}>Blog</NavLink>
     </li>
     <li>
       <Search />

@@ -6,9 +6,10 @@ interface Props {
 const { href } = Astro.props;
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 const target = href.replace(/\/$/, "") || "/";
+const isHome = href === import.meta.env.BASE_URL;
 const isCurrent = pathname === target;
 const isActive =
-  isCurrent || (target !== "/" && pathname.startsWith(`${target}/`));
+  isCurrent || (!isHome && pathname.startsWith(`${target}/`));
 ---
 
 <a
