@@ -1,0 +1,114 @@
+---
+import NavLink from "./NavLink.astro";
+---
+
+<nav>
+  <h4>Bobysess</h4>
+  <button
+    type="button"
+    id="menu-toggle"
+    aria-label="Menu"
+    aria-expanded="false"
+    aria-controls="navigation-links"
+  >
+    ☰
+  </button>
+  <ul id="navigation-links">
+    <li>
+      <NavLink href="/">Home</NavLink>
+    </li>
+    <li>
+      <NavLink href="/projects">Projects</NavLink>
+    </li>
+    <li>
+      <NavLink href="/blogs">Blogs</NavLink>
+    </li>
+    <li>
+      <NavLink href="/contact">Contact</NavLink>
+    </li>
+    <li>
+      <NavLink href="/about">About</NavLink>
+    </li>
+  </ul>
+</nav>
+
+<script>
+  const toggle = document.querySelector("#menu-toggle");
+
+  toggle?.addEventListener("click", () => {
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!isOpen));
+  });
+</script>
+
+<style>
+  nav {
+    background-color: var(--white);
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  nav h4 {
+    margin: 0 0 0.5rem 0;
+  }
+
+  button {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 1rem;
+  }
+
+  nav :global(a) {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  nav :global(a:hover) {
+    /* text-decoration: underline; */
+    color: var(--blue);
+    font-weight: bold;
+    font-size: 1.1rem;
+  }
+
+  nav :global(a.active) {
+    font-weight: bold;
+    color: var(--blue);
+  }
+
+  @media (max-width: 600px) {
+    nav {
+      flex-wrap: wrap;
+      align-items: center;
+      row-gap: 0.5rem;
+    }
+
+    nav h4 {
+      margin: 0;
+    }
+
+    button {
+      display: block;
+      font-size: 1.25rem;
+    }
+
+    nav ul {
+      width: 100%;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    button[aria-expanded="false"] + ul {
+      display: none;
+    }
+  }
+</style>

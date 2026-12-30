@@ -1,0 +1,20 @@
+---
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const target = href.replace(/\/$/, "") || "/";
+const isCurrent = pathname === target;
+const isActive =
+  isCurrent || (target !== "/" && pathname.startsWith(`${target}/`));
+---
+
+<a
+  href={href}
+  class:list={{ active: isActive }}
+  aria-current={isCurrent ? "page" : undefined}
+>
+  <slot />
+</a>
