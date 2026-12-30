@@ -1,10 +1,14 @@
 ---
 const baseUrl = import.meta.env.BASE_URL;
+const bundlePath = `${baseUrl}pagefind/`;
 ---
 
-<link href={`${baseUrl}pagefind/pagefind-component-ui.css`} rel="stylesheet" />
-<script is:inline src={`${baseUrl}pagefind/pagefind-component-ui.js`} type="module"></script>
-
-<pagefind-config base-url={baseUrl}></pagefind-config>
-<pagefind-modal-trigger></pagefind-modal-trigger>
-<pagefind-modal></pagefind-modal>
+{import.meta.env.PROD && (
+  <>
+    <link href={`${bundlePath}pagefind-component-ui.css`} rel="stylesheet" />
+    <script is:inline src={`${bundlePath}pagefind-component-ui.js`} type="module"></script>
+    <pagefind-config base-url={baseUrl} bundle-path={bundlePath}></pagefind-config>
+    <pagefind-modal-trigger></pagefind-modal-trigger>
+    <pagefind-modal></pagefind-modal>
+  </>
+)}

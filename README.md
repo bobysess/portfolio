@@ -9,7 +9,7 @@ bun install
 bun run dev --background
 ```
 
-Open [localhost:4321](http://localhost:4321). Run `bun run build` to build the site.
+Open [localhost:4321](http://localhost:4321). To test search locally, run `bun run build` and `bun run preview`.
 
 ## Add content
 
